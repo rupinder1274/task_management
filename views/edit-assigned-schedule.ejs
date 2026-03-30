@@ -1,0 +1,61 @@
+
+
+<div class="container mt-4">
+  <h2>Edit Assigned Schedule</h2>
+  <form action="/assigned-schedules/edit/<%= schedule.id %>" method="POST">
+    
+    <!-- Employee Dropdown -->
+    <div class="mb-3">
+      <label for="employee" class="form-label">Employee</label>
+      <select class="form-select" id="employee" name="employee" required>
+        <% employees.forEach(emp => { %>
+          <option value="<%= emp.id %>" <%= emp.id === schedule.employeeId ? 'selected' : '' %>>
+            <%= emp.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <!-- Project Dropdown -->
+    <div class="mb-3">
+      <label for="project" class="form-label">Project</label>
+      <select class="form-select" id="project" name="project" required>
+        <% projects.forEach(proj => { %>
+          <option value="<%= proj.id %>" <%= proj.id === schedule.projectId ? 'selected' : '' %>>
+            <%= proj.projectName %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <!-- Practice Dropdown -->
+    <div class="mb-3">
+      <label for="practice" class="form-label">Practice</label>
+      <select class="form-select" id="practice" name="practice" required>
+        <% practices.forEach(prac => { %>
+          <option value="<%= prac.id %>" <%= prac.id === schedule.practiceId ? 'selected' : '' %>>
+            <%= prac.practiceName %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <!-- Other Fields -->
+    <div class="mb-3">
+      <label for="role" class="form-label">Role</label>
+      <input type="text" class="form-control" id="role" name="role" value="<%= schedule.role %>">
+    </div>
+
+    <div class="mb-3">
+      <label for="startDate" class="form-label">Start Date</label>
+      <input type="date" class="form-control" id="startDate" name="startDate" value="<%= schedule.startDate %>">
+    </div>
+
+    <div class="mb-3">
+      <label for="endDate" class="form-label">End Date</label>
+      <input type="date" class="form-control" id="endDate" name="endDate" value="<%= schedule.endDate %>">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Schedule</button>
+  </form>
+</div>
